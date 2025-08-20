@@ -1,0 +1,35 @@
+:root{
+  --brand:#00A8E0;
+  --brand-600:#008CC0;
+  --ink:#0B1F2A;
+  --ink-60:rgba(11,31,42,.6);
+  --bg:#F7FBFF;
+  --panel:#FFFFFF;
+  --border:#D3E7F2;
+  --muted:#E6F4FA;
+  --shadow:0 6px 24px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+.app{display:grid;grid-template-columns:320px 1fr;height:100%}
+@media (max-width: 900px){.app{grid-template-columns:1fr} .sidebar{order:2}}
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#fff,#F8FCFF)}
+.brand{width:12px;height:12px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--muted)}
+.badge{margin-left:auto;background:var(--muted);color:var(--ink-60);padding:6px 10px;border-radius:999px;font-weight:700}
+.sidebar{padding:16px;background:#fff;border-right:1px solid var(--border);overflow:auto}
+.section{font-size:12px;text-transform:uppercase;color:var(--ink-60);letter-spacing:.13em;margin:18px 0 8px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:12px}
+.button{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(0,168,224,.25)}
+.button.secondary{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.button.ghost{background:transparent;border:1px dashed var(--border);color:var(--ink-60)}
+.chat{display:flex;flex-direction:column;height:100%}
+.messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg .bubble{display:inline-block;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);max-width:840px;line-height:1.5}
+.msg.user .bubble{background:#E7F8FF}
+.meta{font-size:12px;color:var(--ink-60);margin-top:6px}
+.composer{border-top:1px solid var(--border);padding:12px;background:#fff}
+.text{flex:1;min-height:46px;max-height:160px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);outline:none;resize:vertical;font-size:15px}
+.thumb{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);object-fit:cover}
+.helper{font-size:12px;color:var(--ink-60)}
+.settings{position:fixed;right:16px;top:16px}
